@@ -1,0 +1,24 @@
+[package]
+name = "vg-master"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.7.4" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0.68", features = ["unbounded_depth"] }
+tokio = { version = "1.0", features = ["full"] }
+tower-http = { version = "0.5.2", features = ["cors"] }
+hyper = "1.2.0"
+sqlx = { version = "0.7.2", features = ["runtime-tokio-native-tls", "postgres", "json", "bigdecimal", "chrono"] }
+bigdecimal = { version = "0.3.1", features = ["serde"] }
+chrono = { version = "0.4.22", features = ["serde"] }
+sqlx-core = { version = "0.7.3" }
+once_cell = "1.8.0"
+jsonwebtoken = { version = "9.2.0" }
+dotenv = "0.15.0"
+sentry = "0.32.2"
+uuid = { version = "1.8.0", features = ["serde", "v4"] }
+jsonschema = "0.38.1"
+reqwest = { version = "0.11.24", features = ["json"] }
+redis = { version = "0.23.0", features = ["tokio-comp", "json"] }
