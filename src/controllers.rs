@@ -1,1 +1,1 @@
-pub mod manage_measurement;
+pub mod manage_reseller;

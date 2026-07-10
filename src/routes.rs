@@ -1,20 +1,17 @@
 use sqlx::PgPool;
-use crate::controllers::manage_measurement::{insert_measurement, get_measurement_config, get_measurement_details, update_measurement_details_by_id};
+use crate::controllers::manage_reseller::get_all_reseller_data_manage_reseller;
 
 use axum::{
-    routing::{delete, get, post, put},
+    routing::get,
     Router,
 };
 
 pub fn routes() -> Router {
     Router::new()
-    .nest("/measurement", measurement_routes())
+    .nest("/config", manage_reseller_routes())
 }
 
-fn measurement_routes() -> Router {
+fn manage_reseller_routes() -> Router {
     Router::new()
-        .route("/config/add_products", post(insert_measurement))
-        .route("/config/fetch_all/:resellerid/:productid", get(get_measurement_config))
-        .route("/:id", get(get_measurement_details))
-        .route("/update/:id", put(update_measurement_details_by_id))
+        .route("/vgmaster/manage/resellerlist",get(get_all_reseller_data_manage_reseller))
 }
